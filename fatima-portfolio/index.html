@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Fatima M. Zameer | Web Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS for Contact Form -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- jsPDF for CV Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* ===== DARK PURPLE THEME - FULLY FIXED ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #0a0718;
+            --bg-secondary: #131022;
+            --bg-card: #1e1a2b;
+            --primary: #c084fc;
+            --secondary: #a855f7;
+            --accent: #7e22ce;
+            --deep: #581c87;
+            --gradient: linear-gradient(135deg, #c084fc, #a855f7, #7e22ce);
+            --text-primary: #ffffff;
+            --text-secondary: #e2d5f1;
+            --text-muted: #c4b5fd;
+            --border: rgba(192, 132, 252, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(10, 7, 24, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: rgba(192, 132, 252, 0.15);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media screen and (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--bg-card);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 20px;
+                gap: 15px;
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                border-bottom: 1px solid var(--border);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 15px;
+            }
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--gradient);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(400px);
+            transition: var(--transition);
+            z-index: 9999;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 100px 0 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .hero-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(192, 132, 252, 0.08);
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .hero-info-item i {
+            color: var(--primary);
+        }
+
+        .profile-icon {
+            width: 320px;
+            height: 320px;
+            background: linear-gradient(145deg, #1e1a2b, #151122);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid var(--primary);
+            margin: 0 auto;
+        }
+
+        .profile-icon i {
+            font-size: 8rem;
+            color: var(--primary);
+        }
+
+        /* ===== CV SECTION ===== */
+        .cv-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            background: var(--bg-card);
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin: 40px 0;
+        }
+
+        .cv-sidebar {
+            background: linear-gradient(145deg, #1e1a2b, #151122);
+            padding: 30px;
+            border-right: 1px solid var(--border);
+        }
+
+        .cv-main {
+            padding: 30px;
+        }
+
+        .profile-circle {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(145deg, #2d2a3a, #1e1a2b);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary);
+        }
+
+        .profile-circle i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .cv-name {
+            font-size: 1.8rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .cv-title {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            word-break: break-word;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .cv-section {
+            margin-bottom: 35px;
+        }
+
+        .cv-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(192, 132, 252, 0.3);
+            display: inline-block;
+        }
+
+        .cv-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .cv-item h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .cv-item .meta {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cv-item .date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(192, 132, 252, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background: var(--gradient);
+            color: white;
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 40px 0 30px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .projects-grid,
+        .graphics-grid,
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .project-card,
+        .graphics-card,
+        .content-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover,
+        .graphics-card:hover,
+        .content-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(192, 132, 252, 0.2);
+        }
+
+        .project-icon,
+        .graphics-icon,
+        .content-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .project-icon i,
+        .graphics-icon i,
+        .content-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .project-card h3,
+        .graphics-card h3,
+        .content-card h3 {
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .project-card p,
+        .graphics-card p,
+        .content-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .project-tag {
+            background: rgba(192, 132, 252, 0.1);
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+            padding: 8px 16px;
+            background: rgba(192, 132, 252, 0.1);
+            border-radius: 30px;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .project-links a:hover {
+            background: var(--gradient);
+            color: white;
+        }
+
+        /* ===== GRAPHICS CARD - IMAGE SUPPORT ===== */
+        .graphics-card {
+            position: relative;
+        }
+
+        .graphics-category {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .graphics-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .graphics-image:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-info-box,
+        .contact-form {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-status {
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .form-status.success {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            display: block;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(126, 34, 206, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-primary);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-8px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media screen and (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-info {
+                justify-content: center;
+            }
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .cv-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .profile-icon {
+                width: 280px;
+                height: 280px;
+            }
+            .profile-icon i {
+                font-size: 6rem;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-info-item {
+                width: 100%;
+                justify-content: center;
+            }
+            .btn {
+                width: 100%;
+            }
+            .projects-filter {
+                flex-direction: column;
+            }
+            .filter-btn {
+                width: 100%;
+            }
+        }
+
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .folder-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Message Sent Successfully!</span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">FATIMA<span style="background: none; -webkit-text-fill-color: white;">.</span></a>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">HOME</a></li>
+                    <li><a href="#cv">CV</a></li>
+                    <li><a href="#projects">PROJECTS</a></li>
+                    <li><a href="#graphics">GRAPHICS</a></li>
+                    <li><a href="#content">CONTENT</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>FATIMA <span>M. ZAMEER</span></h1>
+                    <h2>Web Developer | Student</h2>
+                    <p style="color: var(--text-secondary);">Passionate web developer with expertise in HTML, CSS, JavaScript, Bootstrap. Currently learning at Aptech Garden Center.</p>
+                    
+                    <div class="hero-info">
+                        <div class="hero-info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>28 May 2005</span>
+                        </div>
+                        <div class="hero-info-item">
+                            <i class="fas fa-flag"></i>
+                            <span>Pakistani</span>
+                        </div>
+                        <div class="hero-info-item">
+                            <i class="fas fa-venus"></i>
+                            <span>Female</span>
+                        </div>
+                        <div class="hero-info-item">
+                            <i class="fas fa-heart"></i>
+                            <span>Islam</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap;">
+                        <a href="#cv" class="btn btn-primary">
+                            <i class="fas fa-file-alt"></i> VIEW CV
+                        </a>
+                        <button id="downloadCvBtn" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> DOWNLOAD CV
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV SECTION -->
+    <section id="cv" style="padding: 60px 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-gradient">CURRICULUM VITAE</h2>
+                <p>Fatima M. Zameer - Web Developer</p>
+            </div>
+
+            <div class="cv-container">
+                <!-- Sidebar -->
+                <div class="cv-sidebar">
+                    <div style="text-align: center;">
+                        <div class="profile-circle">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h2 class="cv-name">FATIMA M. ZAMEER</h2>
+                        <p class="cv-title">Web Developer</p>
+                    </div>
+
+                    <div class="contact-info" style="margin-top: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">CONTACT</h3>
+                        <div><i class="fas fa-phone"></i><span>0331-2284912</span></div>
+                        <div><i class="fas fa-envelope"></i><span>fatima2501d@aptechgdn.net</span></div>
+                        <div><i class="fas fa-map-marker-alt"></i><span>Flat #102, Bihar Colony, Liyari, Karachi</span></div>
+                        <div><i class="fas fa-user"></i><span>Father: M. Zameer Khan</span></div>
+                        <div><i class="fas fa-calendar-alt"></i><span>28 May 2005</span></div>
+                        <div><i class="fas fa-flag"></i><span>Pakistani</span></div>
+                        <div><i class="fas fa-venus"></i><span>Female</span></div>
+                        <div><i class="fas fa-heart"></i><span>Islam · Unmarried</span></div>
+                    </div>
+                </div>
+
+                <!-- Main -->
+                <div class="cv-main">
+                    <div class="cv-section">
+                        <h3>EDUCATION</h3>
+                        <div class="cv-item">
+                            <h4>WEB DEVELOPMENT</h4>
+                            <span class="meta">Aptech Garden Center</span>
+                            <span class="date">In Process (3 to 5 months)</span>
+                            <p style="color: var(--text-secondary);">Currently learning HTML5, CSS3, JavaScript, Bootstrap and modern web technologies.</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>INTERMEDIATE</h4>
+                            <span class="meta">Bahria College Karim Campus</span>
+                            <span class="date">Sindh Board · 2024</span>
+                        </div>
+                        <div class="cv-item">
+                            <h4>MATRICULATION</h4>
+                            <span class="meta">Peace Grammar School</span>
+                            <span class="date">Sindh Board · 2023</span>
+                        </div>
+                    </div>
+
+                    <div class="cv-section">
+                        <h3>EXPERIENCE</h3>
+                        <div class="cv-item">
+                            <h4>Data Entry</h4>
+                            <span class="meta">Online</span>
+                            <span class="date">6 months Experience</span>
+                            <p style="color: var(--text-secondary);">Hands-on experience in Excel data entry with accuracy, data management, and record maintenance.</p>
+                        </div>
+                        <div class="cv-item">
+                            <h4>Teacher</h4>
+                            <span class="meta">Adamjee Coaching</span>
+                            <span class="date">1 Year Experience</span>
+                            <p style="color: var(--text-secondary);">Taught students with dedication. Developed communication, leadership and presentation skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="cv-section">
+                        <h3>TECHNICAL SKILLS</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Bootstrap</span>
+                            <span class="skill-tag">jQuery</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">SEO</span>
+                            <span class="skill-tag">MS Word</span>
+                            <span class="skill-tag">MS Excel</span>
+                        </div>
+                    </div>
+
+                    <div class="cv-section">
+                        <h3>SOFT SKILLS</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">Responsible</span>
+                            <span class="skill-tag">Punctual</span>
+                            <span class="skill-tag">Honest</span>
+                            <span class="skill-tag">Self-motivated</span>
+                            <span class="skill-tag">Hard Worker</span>
+                            <span class="skill-tag">Confident</span>
+                            <span class="skill-tag">Leadership</span>
+                            <span class="skill-tag">Well Behaved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CV Buttons -->
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px;">
+                <button id="printCV" class="btn btn-primary">
+                    <i class="fas fa-print"></i> PRINT CV
+                </button>
+                <button id="downloadCvBtn2" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> DOWNLOAD CV
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" style="padding: 60px 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-gradient">DEV PROJECTS</h2>
+                <p>My web development projects</p>
+            </div>
+
+            <div class="projects-filter" id="projectsFilter">
+                <button class="filter-btn active" data-filter="all">ALL</button>
+                <button class="filter-btn" data-filter="html">HTML/CSS</button>
+                <button class="filter-btn" data-filter="js">JavaScript</button>
+                <button class="filter-btn" data-filter="bootstrap">Bootstrap</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- GRAPHICS SECTION - FIXED WITH IMAGES -->
+    <section id="graphics" style="padding: 60px 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-gradient">GRAPHICS DESIGN</h2>
+                <p>My creative design projects with images</p>
+            </div>
+
+            <div class="graphics-grid" id="graphicsGrid"></div>
+        </div>
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <section id="content" style="padding: 60px 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-gradient">CONTENT WRITING</h2>
+                <p>My articles and blog posts</p>
+            </div>
+            <div class="content-grid" id="contentGrid"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION - WORKING FORM -->
+    <section id="contact" style="padding: 60px 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-gradient">GET IN TOUCH</h2>
+                <p>Feel free to contact me for opportunities</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info-box">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                        <div style="width: 50px; height: 50px; background: var(--gradient); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user" style="font-size: 1.5rem; color: white;"></i>
+                        </div>
+                        <h3 style="color: white;">Fatima M. Zameer</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 30px;">I'm currently looking for web development opportunities and freelance projects. Available for work and collaboration.</p>
+                    <div style="margin-bottom: 25px;">
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 18px; color: var(--text-secondary);">
+                            <i class="fas fa-phone" style="color: var(--primary);"></i>
+                            <span>0331-2284912</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 18px; color: var(--text-secondary);">
+                            <i class="fas fa-envelope" style="color: var(--primary);"></i>
+                            <span>fatima2501d@aptechgdn.net</span>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 15px; color: var(--text-secondary);">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i>
+                            <span>Flat #102, Bihar Colony, Liyari, Karachi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div>
+                    <form action="https://formsubmit.co/fatima2501d@aptechgdn.net" method="POST" class="contact-form">
+                        <input type="hidden" name="_subject" value="New Message from Fatima's Portfolio!">
+                        <input type="hidden" name="_template" value="box">
+                        <input type="hidden" name="_captcha" value="false">
+                        
+                        <h3 style="color: white; margin-bottom: 10px;">Send Message</h3>
+                        
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="_subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> SEND MESSAGE
+                        </button>
+                    </form>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h2 style="font-size: 2rem;" class="text-gradient">FATIMA M. ZAMEER</h2>
+            <p style="color: var(--primary); margin: 15px 0;">Web Developer | Student</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="color: var(--text-muted);">&copy; 2024 Fatima M. Zameer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== NOTIFICATION FUNCTION =====
+        function showNotification(message, isSuccess = true) {
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notificationMessage');
+            notificationMessage.textContent = message;
+            notification.style.background = isSuccess ? 'var(--gradient)' : 'linear-gradient(135deg, #ff4d4d, #cc0000)';
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 4000);
+        }
+
+        // ===== CV DOWNLOAD =====
+        async function downloadCV() {
+            try {
+                showNotification('Preparing your CV...', true);
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                doc.setFontSize(24);
+                doc.setTextColor(192, 132, 252);
+                doc.text('FATIMA M. ZAMEER', 20, 20);
+                doc.setFontSize(16);
+                doc.setTextColor(168, 85, 247);
+                doc.text('Web Developer', 20, 35);
+                
+                doc.setTextColor(192, 132, 252);
+                doc.text('CONTACT', 20, 55);
+                doc.setTextColor(200, 200, 200);
+                doc.setFontSize(12);
+                doc.text('Phone: 0331-2284912', 20, 70);
+                doc.text('Email: fatima2501d@aptechgdn.net', 20, 80);
+                doc.text('Address: Flat #102, Bihar Colony, Karachi', 20, 90);
+                
+                doc.setTextColor(192, 132, 252);
+                doc.text('EDUCATION', 20, 115);
+                doc.setTextColor(200, 200, 200);
+                doc.text('• Web Development - Aptech Garden Center', 20, 130);
+                doc.text('• Intermediate - Bahria College (2024)', 20, 140);
+                doc.text('• Matriculation - Peace Grammar School (2023)', 20, 150);
+                
+                doc.setTextColor(192, 132, 252);
+                doc.text('SKILLS', 20, 175);
+                doc.setTextColor(200, 200, 200);
+                doc.text('HTML, CSS, JavaScript, Bootstrap', 20, 190);
+                doc.text('MySQL, SEO, MS Word, MS Excel', 20, 200);
+                
+                doc.save('Fatima_Zameer_CV.pdf');
+                showNotification('CV Downloaded!', true);
+            } catch (error) {
+                showNotification('Error downloading CV', false);
+            }
+        }
+
+        document.getElementById('downloadCvBtn').addEventListener('click', downloadCV);
+        document.getElementById('downloadCvBtn2').addEventListener('click', downloadCV);
+        document.getElementById('printCV')?.addEventListener('click', () => {
+            window.print();
+            showNotification('CV sent to printer!', true);
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // ===== PROJECTS DATA =====
+        let devProjects = [
+            {
+                id: 1,
+                title: "Vinegerfood Restaurant",
+                description: "Vinegar Food Restaurant offers quality ingredients, authentic flavors, and hygienic food. Complete restaurant website.",
+                tags: ["html", "css", "js"],
+                technologies: ["HTML5", "CSS3", "JavaScript"],
+                icon: "fas fa-utensils",
+                folderPath: "./projects/restaurent/assest/index.html",
+                codeUrl: "./projects/restaurent/assest/"
+            }
+        ];
+
+        // ===== GRAPHICS PROJECTS - WITH IMAGE SUPPORT =====
+        let graphicsProjects = [
+            {
+                id: 'g1',
+                title: "Instagram Campaign",
+                category: "social",
+                categoryName: "INSTAGRAM",
+                description: "A fragrance that speaks before you do. Long-lasting, elegant, and unforgettable — just one spray is enough",
+                tools: ["Photoshop", "Canva"],
+                icon: "fab fa-instagram",
+                folderPath: "./graphics/instagram-campaign/insta.png",
+                codeUrl: "./graphics/instagram-campaign/",
+                format: "Square Post"
+            },
+            {
+                id: 'g2',
+                title: "Logo Design Process",
+                category: "social",
+                categoryName: "INSTAGRAM",
+                description: "From idea to final logo — creating a strong brand identity",
+                tools: ["Photoshop", "Canva"],
+                icon: "fab fa-instagram",
+                folderPath: "./graphics/instagram-campaign/insta.png.png",
+                codeUrl: "./graphics/instagram-campaign/",
+                format: "Square Post"
+            },
+            {
+                id: 'g3',
+                title: "Travel and Tour",
+                category: "social",
+                categoryName: "FACEBOOK",
+                description: "Explore the world, create memories, and travel beyond limits ✈️🌍",
+                tools: ["Photoshop", "Canva"],
+                icon: "fab fa-facebook",
+                folderPath: "./graphics/instagram-campaign/facebook.png",
+                codeUrl: "./graphics/instagram-campaign/",
+                format: "Square Post"
+            }
+        ];
+
+        // ===== CONTENT PROJECTS =====
+        let contentProjects = [
+            {
+                id: 'c1',
+                title: "Web Development",
+                category: "blog",
+                categoryName: "BLOG",
+                excerpt: "An overview of web development, highlighting the process of creating responsive, user-friendly, and visually appealing websites.",
+                date: "January 2026",
+                readTime: "5 min read",
+                tags: ["Web Dev"],
+                icon: "fas fa-code",
+                folderPath: "./content/artical_web.docx"
+            },
+            {
+                id: 'c2',
+                title: "True Reality",
+                category: "blog",
+                categoryName: "BLOG",
+                excerpt: "Exploring the world as it truly exists, beyond perceptions and illusions, and understanding life with clarity and awareness.",
+                date: "February 2026",
+                readTime: "6 min read",
+                tags: ["Web Dev"],
+                icon: "fas fa-layer-group",
+                folderPath: "./content/Reality.docx"
+            }
+        ];
+
+        // ===== RENDER DEV PROJECTS =====
+        function renderDevProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
+            
+            let filtered = devProjects;
+            if (filter !== 'all') {
+                filtered = devProjects.filter(p => p.tags.includes(filter));
+            }
+            
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.innerHTML = `
+                    <div class="project-icon">
+                        <i class="${p.icon}"></i>
+                    </div>
+                    <h3>${p.title}</h3>
+                    <p>${p.description}</p>
+                    <div class="project-tags">
+                        ${p.technologies.map(t => `<span class="project-tag">${t}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        <a href="${p.folderPath}" target="_blank">
+                            <i class="fas fa-folder-open"></i> Open Project
+                        </a>
+                        <a href="${p.codeUrl}" target="_blank">
+                            <i class="fas fa-code-branch"></i> View Files
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== RENDER GRAPHICS - WITH IMAGES FIXED =====
+        function renderGraphics() {
+            const grid = document.getElementById('graphicsGrid');
+            grid.innerHTML = '';
+            
+            graphicsProjects.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'graphics-card';
+                
+                // CHECK IF PATH IS IMAGE
+                const isImage = p.folderPath && p.folderPath.match(/\.(jpg|jpeg|png|gif|webp|svg)$/i);
+                
+                // IMAGE HTML - DIRECT SHOW HOGA
+                let imageHtml = '';
+                if (isImage) {
+                    imageHtml = `<img src="${p.folderPath}" alt="${p.title}" 
+                                class="graphics-image"
+                                onerror="this.style.display='none'; this.parentNode.querySelector('.graphics-icon').style.display='flex'; this.parentNode.querySelector('.folder-note').innerHTML = '<i class=\'fas fa-exclamation-triangle\'></i> Image not found! Check path';"
+                                style="width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin-bottom: 15px; border: 2px solid var(--border);">`;
+                }
+                
+                card.innerHTML = `
+                    <span class="graphics-category">
+                        <i class="${p.icon}" style="margin-right: 5px;"></i> ${p.categoryName}
+                    </span>
+                    ${imageHtml}
+                    <div class="graphics-icon" style="${isImage ? 'display: none;' : 'display: flex;'}">
+                        <i class="${p.icon}"></i>
+                    </div>
+                    <h3>${p.title}</h3>
+                    <p>${p.description}</p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                        ${p.size ? `<span class="project-tag">📐 ${p.size}</span>` : ''}
+                        ${p.format ? `<span class="project-tag">📱 ${p.format}</span>` : ''}
+                    </div>
+                    <div class="project-tags">
+                        ${p.tools.map(tool => `<span class="project-tag">${tool}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        <a href="${p.folderPath}" target="_blank">
+                            <i class="fas fa-${isImage ? 'image' : 'folder-open'}"></i> 
+                            ${isImage ? 'View Image' : 'Open Folder'}
+                        </a>
+                        ${p.codeUrl && !isImage ? `<a href="${p.codeUrl}" target="_blank"><i class="fas fa-folder-open"></i> Open Folder</a>` : ''}
+                    </div>
+                    <div class="folder-note">
+                        <i class="fas fa-info-circle"></i> 
+                        ${isImage ? '🖼️ Image File - Click to view full size' : '📁 Design Files'}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== RENDER CONTENT =====
+        function renderContent() {
+            const grid = document.getElementById('contentGrid');
+            grid.innerHTML = '';
+            
+            contentProjects.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                card.innerHTML = `
+                    <div class="content-icon">
+                        <i class="${p.icon}"></i>
+                    </div>
+                    <h3>${p.title}</h3>
+                    <div style="color: var(--primary); font-size: 0.9rem; margin-bottom: 15px;">
+                        <i class="far fa-calendar"></i> ${p.date} · ${p.readTime}
+                    </div>
+                    <p>${p.excerpt}</p>
+                    <div class="project-tags" style="margin-top: 20px;">
+                        ${p.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        <a href="${p.folderPath}" target="_blank">
+                            <i class="fas fa-file-alt"></i> Read Article
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== FILTER BUTTONS =====
+        document.querySelectorAll('#projectsFilter .filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('#projectsFilter .filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderDevProjects(this.dataset.filter);
+            });
+        });
+
+        // ===== INITIAL RENDER =====
+        renderDevProjects();
+        renderGraphics();
+        renderContent();
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== ACTIVE NAVIGATION =====
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-links a');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        console.log('✅ Portfolio Ready! Graphics images will show automatically!');
+    </script>
+</body>
+</html>
